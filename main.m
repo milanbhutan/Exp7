@@ -1,4 +1,5 @@
 T_s = 0.005;
+poles = [0.75 + 0.2i, 0.75 - 0.2i, 0];
 
 a = 0.7824;
 b_1 = -0.001781;
@@ -24,6 +25,8 @@ C = [K_p, 0, 0;
 
 D = [0; 0];
 
+K_feed = place(A, B, poles);
+
 %% SYS2
 
 A_2 = [1, a*T_s, b_2; 
@@ -38,3 +41,10 @@ C_2 = [K_p, 0, 0;
     K_e, 0, 0];
 
 D_2 = [0; 0];
+
+K_feed2 = place(A_2, B_2, poles);
+
+%% Eigenvalues of the closed loop system
+
+Sys1_eig = eig(A-B*K_feed)
+Sys2_eig = eig(A_2-B_2*K_feed2)
